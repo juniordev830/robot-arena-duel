@@ -1,5 +1,7 @@
 # Robot Arena Duel
 
+**Navegação** · [Jogo em Godot](#jogo-em-godot) · [Núcleo Python e planejamento](#núcleo-python-e-planejamento) · [Código e estudo](docs/ENGENHARIA_REVERSA.md)
+
 ## Jogo em Godot
 
 **Status:** primeiro MVP em Godot 4 — arena 3D criada em tempo de execução, dois robôs, movimentação, adversário controlado por regras simples, ataques de curta distância e placar de vida.
@@ -119,3 +121,9 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 O GitHub Actions executa a suíte em cada PR. A lista de tarefas do roteiro acima descreve o objetivo completo do jogo e não deve ser interpretada como pronto para publicação.
+
+## Código e roteiro de estudo
+
+Por que separar regras de dano da entrada e da árvore de cena facilita os testes? O [guia de engenharia reversa](docs/ENGENHARIA_REVERSA.md) reúne o mapa dos módulos e uma pergunta técnica baseada no projeto.
+
+Mantido por [João Junior](https://github.com/juniordev830).
