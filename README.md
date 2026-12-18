@@ -30,6 +30,34 @@ O robô vermelho se aproxima e ataca automaticamente. A partida termina quando u
 - `scripts/combat_rules.gd`: regras isoladas, fáceis de testar.
 - `tests/test_combat.gd`: testes de regras.
 
+### Mapa de arquitetura
+
+```mermaid
+flowchart TD
+  subgraph visual["Jogo em Godot"]
+    Cena("Cena inicial<br/>scenes/main.tscn")
+    Arena("Arena e interface<br/>scripts/arena.gd")
+    Robo("Controles e oponente<br/>scripts/robot.gd")
+    Regras("Defesa e combate<br/>scripts/combat_rules.gd")
+  end
+  subgraph python["Protótipo independente"]
+    Modelo("Simulação de regras<br/>core.py")
+    Testes("Testes Python<br/>tests/test_core.py")
+  end
+  Cena -->|carrega| Arena
+  Arena -->|instancia os robôs| Robo
+  Robo -->|consulta| Regras
+  Testes -->|exercitam| Modelo
+  class Cena,Arena front
+  class Robo,Regras model
+  class Modelo,Testes side
+  classDef front fill:#dceafb,stroke:#456d91,color:#122337
+  classDef model fill:#dfefe5,stroke:#41715a,color:#153224
+  classDef side fill:#f5e9d4,stroke:#80663d,color:#332710
+```
+
+A [cena](scenes/main.tscn) carrega a [arena](scripts/arena.gd), que instancia os [robôs](scripts/robot.gd). As [regras Godot](scripts/combat_rules.gd) têm [testes próprios](tests/test_combat.gd). O [protótipo Python](core.py) é separado e não é carregado pelo jogo 3D.
+
 ### Testar
 
 Com o Godot instalado:
