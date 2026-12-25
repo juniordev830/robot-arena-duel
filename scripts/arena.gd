@@ -2,8 +2,8 @@ extends Node3D
 
 const Robot = preload("res://scripts/robot.gd")
 
-var player: ArenaRobot
-var enemy: ArenaRobot
+var player: Robot
+var enemy: Robot
 var camera: Camera3D
 var hud: Label
 var outcome := ""
@@ -48,8 +48,8 @@ func _process(delta: float) -> void:
 	camera.look_at(player.global_position + Vector3(0, 0.3, 0))
 
 
-func _make_robot(robot_name: String, tint: Color, start: Vector3, is_player: bool) -> ArenaRobot:
-	var robot: ArenaRobot = Robot.new()
+func _make_robot(robot_name: String, tint: Color, start: Vector3, is_player: bool) -> Robot:
+	var robot: Robot = Robot.new()
 	robot.display_name = robot_name
 	robot.body_color = tint
 	robot.player_controlled = is_player
