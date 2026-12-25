@@ -18,5 +18,7 @@ jobs:
           chmod +x Godot_v4.3-stable_linux.x86_64
       - name: Gameplay rule tests
         run: ./Godot_v4.3-stable_linux.x86_64 --headless --path . --script tests/test_combat.gd
+      - name: Verify scene initialization without editor import
+        run: ./Godot_v4.3-stable_linux.x86_64 --headless --path . --script tests/test_scene.gd
       - name: Scene startup smoke test
         run: ./Godot_v4.3-stable_linux.x86_64 --headless --path . --quit-after 5

@@ -39,18 +39,20 @@ flowchart TD
     Arena("Arena e interface<br/>scripts/arena.gd")
     Robo("Controles e oponente<br/>scripts/robot.gd")
     Regras("Defesa e combate<br/>scripts/combat_rules.gd")
+    Validacao("Teste de inicialização<br/>tests/test_scene.gd")
   end
   subgraph python["Protótipo independente"]
     Modelo("Simulação de regras<br/>core.py")
     Testes("Testes Python<br/>tests/test_core.py")
   end
+  Validacao -->|verifica cena e HUD| Cena
   Cena -->|carrega| Arena
   Arena -->|instancia os robôs| Robo
   Robo -->|consulta| Regras
   Testes -->|exercitam| Modelo
   class Cena,Arena front
   class Robo,Regras model
-  class Modelo,Testes side
+  class Modelo,Testes,Validacao side
   classDef front fill:#dceafb,stroke:#456d91,color:#122337
   classDef model fill:#dfefe5,stroke:#41715a,color:#153224
   classDef side fill:#f5e9d4,stroke:#80663d,color:#332710
@@ -64,7 +66,10 @@ Com o Godot instalado:
 
 ```bash
 godot --headless --path . --script tests/test_combat.gd
+godot --headless --path . --script tests/test_scene.gd
 ```
+
+O segundo comando valida a instância do script da cena, o HUD e a câmera em uma cópia limpa, sem depender do cache de tipos gerado pela abertura do editor. Falhas retornam código de saída 1. O teste headless não confirma renderização gráfica nem desempenho visual.
 
 ### Limites
 

@@ -34,7 +34,7 @@ Por que separar regras de dano da entrada e da árvore de cena facilita os teste
 
 ## Testes versionados
 
-Arquivos para começar a leitura dos cenários de teste: [tests/test_combat.gd](../tests/test_combat.gd), [tests/test_core.py](../tests/test_core.py).
+Arquivos para começar a leitura dos cenários de teste: [tests/test_combat.gd](../tests/test_combat.gd), [tests/test_core.py](../tests/test_core.py), [tests/test_scene.gd](../tests/test_scene.gd). O teste de cena verifica a inicialização real (script instanciável, HUD e câmera), sem exigir importação prévia pelo editor.
 
 Os comandos e versões de runtime usados no CI ficam em [.github/workflows/ci.yml](../.github/workflows/ci.yml), [.github/workflows/godot-arena.yml](../.github/workflows/godot-arena.yml).
 
